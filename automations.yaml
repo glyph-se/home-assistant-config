@@ -70,35 +70,6 @@
     device_id: 250e639622274815bd5c178f9953a225
     entity_id: switch.innr_sp_120_ed448903_on_off
     domain: switch
-- id: '1584047833146'
-  alias: "Dekoration \U0001F9FA korgar tänd"
-  description: ''
-  triggers:
-  - event: sunset
-    offset: -01:00:00
-    trigger: sun
-  conditions: []
-  actions:
-  - data:
-      color_temp_kelvin: 2325
-      brightness_pct: 37
-    target:
-      entity_id:
-      - light.korgar_zha_group_0x0002
-    action: light.turn_on
-- id: '1584047917317'
-  alias: "Dekoration \U0001F9FA korgar släck"
-  description: ''
-  triggers:
-  - at: '22:00:00'
-    trigger: time
-  conditions: []
-  actions:
-  - data: {}
-    target:
-      entity_id:
-      - light.korgar_zha_group_0x0002
-    action: light.turn_off
 - id: '1620915831174'
   alias: Lampa hall auto
   description: ''
@@ -1192,24 +1163,42 @@
       minutes: 15
       seconds: 0
   conditions:
-  - condition: state
-    entity_id: media_player.flora
-    state:
-    - idle
-    - 'off'
-    for:
-      hours: 0
-      minutes: 15
-      seconds: 0
-  - condition: state
-    entity_id: media_player.living_room_tv
-    state:
-    - 'off'
-    - idle
-    for:
-      hours: 0
-      minutes: 15
-      seconds: 0
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: media_player.flora
+      state:
+      - 'off'
+      for:
+        hours: 0
+        minutes: 15
+        seconds: 0
+    - condition: state
+      entity_id: media_player.flora
+      state:
+      - idle
+      for:
+        hours: 0
+        minutes: 15
+        seconds: 0
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: media_player.living_room_tv
+      state:
+      - 'off'
+      for:
+        hours: 0
+        minutes: 15
+        seconds: 0
+    - condition: state
+      entity_id: media_player.living_room_tv
+      state:
+      - idle
+      for:
+        hours: 0
+        minutes: 15
+        seconds: 0
   actions:
   - action: shell_command.living_room_tv_turn_off
     metadata: {}
@@ -1352,4 +1341,46 @@
       - scene.serverrum_humlebo_hub_oppet_grona_rummet
     data: {}
     action: scene.turn_on
+  mode: single
+- id: '1790545452307'
+  alias: "Dekoration \U0001F9FA korgar tänd"
+  description: ''
+  triggers:
+  - event: sunset
+    offset: 0
+    trigger: sun
+  - at: 05:30:00
+    enabled: true
+    trigger: time
+  conditions:
+  - condition: or
+    conditions:
+    - condition: sun
+      before: sunrise
+    - condition: time
+      after: '12:00:00'
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id: light.korgar_zha_group_0x0002
+    data: {}
+  mode: single
+- id: '1790545593318'
+  alias: "Dekoration \U0001F9FA korgar släck"
+  description: ''
+  triggers:
+  - event: sunrise
+    offset: 0
+    enabled: true
+    trigger: sun
+  - at: '23:00:00'
+    trigger: time
+  conditions: []
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    target:
+      entity_id: light.korgar_zha_group_0x0002
+    data: {}
   mode: single
