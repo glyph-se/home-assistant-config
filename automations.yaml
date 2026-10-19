@@ -61,11 +61,14 @@
 - id: '1583773866555'
   alias: "Dekoration \U0001F54E svarta ljusstakar släck"
   description: ''
-  trigger:
+  triggers:
+  - at: 06:30:00
+    trigger: time
   - at: '21:30:00'
-    platform: time
-  condition: []
-  action:
+    trigger: time
+    enabled: false
+  conditions: []
+  actions:
   - type: turn_off
     device_id: 250e639622274815bd5c178f9953a225
     entity_id: switch.innr_sp_120_ed448903_on_off
