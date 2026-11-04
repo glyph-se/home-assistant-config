@@ -2,13 +2,15 @@
   alias: z Legoskåp tänd
   description: ''
   triggers:
-  - event: sunset
-    offset: +00:45:00
-    trigger: sun
+  - trigger: sun.sunset
+    options:
+      offset:
+        hours: 0
+        minutes: 45
+        seconds: 0
+        days: 0
+      offset_type: before
   conditions:
-  - condition: state
-    entity_id: group.people
-    state: home
   - condition: time
     weekday:
     - fri
@@ -213,9 +215,14 @@
         seconds: 0
         milliseconds: 0
       trigger: device
-    - event: sunrise
-      offset: 01:00:00
-      trigger: sun
+    - trigger: sun.sunrise
+      options:
+        offset:
+          hours: 1
+          minutes: 0
+          seconds: 0
+          days: 0
+        offset_type: before
     timeout: 36000
   - target:
       entity_id: light.taklampor
@@ -867,9 +874,14 @@
   alias: Dekoration ⭐ stjärna släck
   description: ''
   triggers:
-  - event: sunrise
-    offset: 01:00:00
-    trigger: sun
+  - trigger: sun.sunrise
+    options:
+      offset:
+        hours: 1
+        minutes: 0
+        seconds: 0
+        days: 0
+      offset_type: before
   - at: '21:30:00'
     trigger: time
   conditions: []
@@ -965,9 +977,14 @@
   alias: Dekoration köksö bakkant tänd
   description: ''
   triggers:
-  - event: sunset
-    offset: -01:00:00
-    trigger: sun
+  - trigger: sun.sunset
+    options:
+      offset:
+        hours: 0
+        minutes: 0
+        seconds: 0
+        days: 0
+      offset_type: after
   conditions: []
   actions:
   - type: turn_on
@@ -1030,10 +1047,14 @@
   alias: "Dekoration \U0001F384 julgran tänd"
   description: ''
   triggers:
-  - event: sunset
-    offset: -01:00:00
-    enabled: true
-    trigger: sun
+  - trigger: sun.sunset
+    options:
+      offset:
+        hours: 0
+        minutes: 0
+        seconds: 0
+        days: 0
+      offset_type: after
   - at: 07:00:00
     trigger: time
   conditions: []
