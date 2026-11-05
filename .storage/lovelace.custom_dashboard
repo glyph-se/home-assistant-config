@@ -982,95 +982,79 @@
           ]
         },
         {
-          "icon": "mdi:bug-outline",
+          "icon": "mdi:new-box",
           "title": "Debug",
           "badges": [],
           "cards": [],
           "type": "sections",
           "sections": [
             {
+              "strategy": {
+                "type": "entities",
+                "entity_types": [
+                  "sensor/illuminance"
+                ],
+                "target": {
+                  "floor_id": [
+                    "nere",
+                    "ovanvaning"
+                  ],
+                  "area_id": "trappa"
+                },
+                "name": {
+                  "type": "device"
+                }
+              }
+            },
+            {
               "type": "grid",
               "cards": [
                 {
+                  "show_name": true,
+                  "show_icon": true,
+                  "show_state": true,
                   "type": "glance",
                   "entities": [
                     {
-                      "entity": "sensor.badrumsensor_nere_illuminance",
-                      "name": {
-                        "type": "area"
-                      }
+                      "entity": "binary_sensor.sol_ost"
                     },
                     {
-                      "entity": "sensor.badrumsensor_uppe_illuminance",
-                      "name": {
-                        "type": "area"
-                      }
-                    },
-                    {
-                      "entity": "sensor.hallsensor_illuminance",
-                      "name": {
-                        "type": "area"
-                      }
-                    },
-                    {
-                      "entity": "sensor.sovrumssensor_illuminance",
-                      "name": {
-                        "type": "area"
-                      }
-                    },
-                    {
-                      "entity": "sensor.vardagsrumssensor_illuminance"
-                    },
-                    {
-                      "entity": "sensor.arbetsrumsensor_illuminance",
-                      "name": {
-                        "type": "area"
-                      }
-                    },
-                    {
-                      "entity": "sensor.kokssensor_illuminance",
-                      "name": {
-                        "type": "area"
-                      }
+                      "entity": "binary_sensor.sol_syd"
                     }
                   ],
-                  "title": "Ljusnivåer"
+                  "title": "Solens position"
                 },
                 {
                   "type": "history-graph",
                   "entities": [
                     {
-                      "entity": "binary_sensor.badsrumsensor_nere_occupancy",
-                      "name": "Badrum nere"
+                      "entity": "binary_sensor.sol_ost"
                     },
                     {
-                      "entity": "binary_sensor.badrumsensor_uppe_occupancy",
-                      "name": "Badrum uppe"
-                    },
-                    {
-                      "entity": "binary_sensor.hallsensor_occupancy",
-                      "name": "Hall"
-                    },
-                    {
-                      "entity": "binary_sensor.sovrumssensor_occupancy",
-                      "name": "Sovrum"
-                    },
-                    {
-                      "entity": "binary_sensor.vardagsrumssensor_occupancy",
-                      "name": "Vardagsrum"
-                    },
-                    {
-                      "entity": "binary_sensor.kokssensor_occupancy",
-                      "name": "Kök"
-                    },
-                    {
-                      "entity": "binary_sensor.arbetsrumsensor_occupancy",
-                      "name": "Arbetsrum"
+                      "entity": "binary_sensor.sol_syd"
                     }
                   ],
-                  "refresh_interval": 0,
-                  "title": "Rörelser",
-                  "hours_to_show": 1
+                  "title": "Solens position",
+                  "refresh_interval": 10,
+                  "hours_to_show": 30
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "New section"
+                },
+                {
+                  "type": "tile",
+                  "entity": "script.powerview_uppdatera_batteri",
+                  "features": [
+                    {
+                      "type": "button"
+                    }
+                  ]
                 }
               ]
             },
@@ -1113,37 +1097,65 @@
               "type": "grid",
               "cards": [
                 {
-                  "show_name": true,
-                  "show_icon": true,
-                  "show_state": true,
-                  "type": "glance",
-                  "entities": [
-                    {
-                      "entity": "binary_sensor.sol_ost"
-                    },
-                    {
-                      "entity": "binary_sensor.sol_syd"
-                    }
-                  ],
-                  "title": "Solens position"
-                },
-                {
                   "type": "history-graph",
                   "entities": [
                     {
-                      "entity": "binary_sensor.sol_ost"
+                      "entity": "binary_sensor.badsrumsensor_nere_occupancy",
+                      "name": "Badrum nere"
                     },
                     {
-                      "entity": "binary_sensor.sol_syd"
+                      "entity": "binary_sensor.badrumsensor_uppe_occupancy",
+                      "name": "Badrum uppe"
+                    },
+                    {
+                      "entity": "binary_sensor.hallsensor_occupancy",
+                      "name": "Hall"
+                    },
+                    {
+                      "entity": "binary_sensor.sovrumssensor_occupancy",
+                      "name": "Sovrum"
+                    },
+                    {
+                      "entity": "binary_sensor.vardagsrumssensor_occupancy",
+                      "name": "Vardagsrum"
+                    },
+                    {
+                      "entity": "binary_sensor.kokssensor_occupancy",
+                      "name": "Kök"
+                    },
+                    {
+                      "entity": "binary_sensor.arbetsrumsensor_occupancy",
+                      "name": "Arbetsrum"
                     }
                   ],
-                  "title": "Solens position",
-                  "refresh_interval": 10,
-                  "hours_to_show": 30
+                  "refresh_interval": 0,
+                  "title": "Rörelser",
+                  "hours_to_show": 1
                 }
               ]
+            },
+            {
+              "strategy": {
+                "type": "entities",
+                "entity_types": [
+                  "sensor/battery"
+                ],
+                "include_config_and_diagnostic": true,
+                "target": {
+                  "floor_id": [
+                    "nere",
+                    "ovanvaning"
+                  ]
+                },
+                "group_by": "area",
+                "name": {
+                  "type": "device"
+                }
+              },
+              "column_span": 4
             }
-          ]
+          ],
+          "max_columns": 3
         }
       ]
     }
