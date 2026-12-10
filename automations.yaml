@@ -68,7 +68,7 @@
     trigger: time
   - at: '21:30:00'
     trigger: time
-    enabled: false
+    enabled: true
   conditions: []
   actions:
   - type: turn_off
@@ -877,13 +877,13 @@
   - trigger: sun.sunrise
     options:
       offset:
-        hours: 1
+        hours: -1
         minutes: 0
         seconds: 0
         days: 0
-      offset_type: before
   - at: '21:30:00'
     trigger: time
+    enabled: false
   conditions: []
   actions:
   - target:
