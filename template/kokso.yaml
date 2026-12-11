@@ -2,7 +2,7 @@
     - name: "Köksö"
       state: "{{ is_state('light.kokso_knapp', 'on') and is_state('light.kokso_ledstrip_ovan', 'on') }}"
       level: "{{ state_attr('light.kokso_ledstrip_ovan', 'brightness') }}"
-      temperature: "{{ state_attr('light.kokso_ledstrip_ovan', 'color_temp') }}"
+      temperature_kelvin: "{{ state_attr('light.kokso_ledstrip_ovan', 'color_temp_kelvin') }}"
       turn_on:
         - if:
             - condition: state
